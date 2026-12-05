@@ -1,0 +1,313 @@
+<title>RideLK</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one long page. Hero with the bike, feature grid, a drawn meter
+   display, three steps, bike models with accent swatches, install help, FAQ. */
+:root{
+  --bg:#0A1628; --panel:#10213A; --panel2:#152B4A; --line:#243B5C;
+  --fg:#EAF0F8; --muted:#93A6C0; --accent:#FFE600; --on-accent:#0A1628;
+  --glow:#FF5252;
+  --head:'Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --body:'Inter','Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.4vw,4.2rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.015em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+section{padding-block:clamp(48px,8vw,96px)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;border-bottom:1px solid transparent}
+.links{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem;padding:8px 12px;border-radius:10px}
+.links a:hover{color:var(--fg);background:var(--panel)}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (max-width:640px){.links{display:none}}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem var(--head);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:10px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;
+  font:700 1rem var(--body);text-decoration:none;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.btn:focus-visible,.swatch:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.btn.small{min-height:40px;padding:0 16px;font-size:.92rem}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding-top:clamp(20px,5vw,56px)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);margin-top:20px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:.85rem;color:var(--muted);margin-top:14px}
+.stage{position:relative;display:grid;place-items:center;gap:14px;min-width:0}
+.hero-sw{position:relative;justify-content:center}
+.stage::before{content:"";position:absolute;top:0;left:7%;width:86%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 34%,transparent),transparent);transition:background .3s}
+.stage img{position:relative;width:100%;max-width:520px;height:auto}
+.sw-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #4b6283;cursor:pointer;padding:0;background:var(--c)}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #fff}
+.sw-label{font-size:.82rem;color:var(--muted)}
+
+/* features */
+.head2{max-width:36em;margin-bottom:36px}
+.head2 p{color:var(--muted);margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.card .ic{width:44px;height:44px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;margin-bottom:14px;color:var(--accent)}
+.card .ic svg{width:24px;height:24px}
+.card p{color:var(--muted);font-size:.95rem;margin-top:8px}
+.cat{font:700 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card.sos{border-color:#7a2f35}
+.card.sos .ic{color:#ff6b6b}
+
+/* meter */
+.meter-sec{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.meter-sec ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.meter-sec li{display:flex;gap:12px;color:var(--muted)}
+.meter-sec li b{color:var(--fg);font-weight:600}
+.meter-sec li svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
+.tft{background:#050B16;border:1px solid var(--line);border-radius:26px;padding:clamp(14px,3vw,26px);box-shadow:0 30px 60px -30px #000;min-width:0}
+.tft svg{width:100%;height:auto;display:block}
+.cap{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;counter-reset:s}
+.step{border-top:2px solid var(--accent);padding-top:16px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* bikes */
+.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.bike{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px;min-width:0}
+.bike .pic{display:grid;place-items:center;background:var(--bg);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.bike .pic::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 28%,transparent),transparent)}
+.bike img{position:relative;width:100%;max-width:300px;height:auto}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.bike p{color:var(--muted);font-size:.93rem}
+
+/* install + faq */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+ol.inst{margin:0;padding-left:1.2em;display:grid;gap:10px;color:var(--muted)}
+ol.inst b{color:var(--fg);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 1.02rem var(--body);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;font-size:.96rem;max-width:42em}
+
+.final{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(28px,6vw,56px);text-align:center;display:grid;gap:18px;justify-items:center}
+.final p{color:var(--muted);max-width:30em}
+footer{padding-block:36px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer p+p{margin-top:8px}
+
+@media (max-width:780px){
+  .hero,.meter-sec,.two{grid-template-columns:1fr}
+  .hero .stage{order:-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<nav>
+  <a class="brand" href="#top" id="top"><img src="images/logo.png" alt="" width="38" height="38">RideLK</a>
+  <div class="links" aria-label="Sections">
+    <a href="#features">Features</a><a href="#bikes">Bikes</a><a href="#download">Install</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn small dl" href="#download">Download</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">For Pulsar N160 riders in Sri Lanka</p>
+    <h1 style="margin-top:14px">Your Pulsar&rsquo;s meter, connected to your phone.</h1>
+    <p class="lead">Turn-by-turn directions, caller names and message alerts appear on the bike&rsquo;s own meter. Answer or cut a call with the handlebar buttons. Free for Android.</p>
+    <div class="cta">
+      <a class="btn dl" href="#download" id="heroDl">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        Download for Android
+      </a>
+      <a class="btn ghost" href="#features">See what it does</a>
+    </div>
+    <p class="note">Android 8 or newer. Works over Bluetooth with the bike&rsquo;s original meter.</p>
+  </div>
+  <div class="stage">
+    <img id="heroBike" src="" alt="Pulsar N160 in red" width="900" height="603">
+    <div class="sw-row hero-sw" role="group" aria-label="Bike colour">
+      <button class="swatch" style="--c:#E0262B" data-k="red" aria-pressed="true" aria-label="Red"></button>
+      <button class="swatch" style="--c:#16191F" data-k="black" aria-pressed="false" aria-label="Black"></button>
+      <button class="swatch" style="--c:#8E8B86" data-k="grey" aria-pressed="false" aria-label="Grey"></button>
+      <button class="swatch" style="--c:#5F8FB8" data-k="blue" aria-pressed="false" aria-label="Blue"></button>
+      <span class="sw-label" id="swName">Red</span>
+    </div>
+  </div>
+</header>
+
+<section id="about" style="padding-bottom:0">
+  <div class="head2" style="max-width:44em;margin-bottom:0">
+    <p class="eyebrow">About RideLK</p>
+    <h2 style="margin-top:12px">A better companion app for your Pulsar.</h2>
+    <p>RideLK connects to the meter of your Pulsar N160 over Bluetooth. Your phone does the thinking, finding the route, knowing who is calling and reading your messages. The meter shows only what you need, right where you look. It is made for Sri Lankan roads, with place search that stays in Sri Lanka.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="head2">
+    <p class="eyebrow">Features</p>
+    <h2 style="margin-top:12px">Everything the rider needs, nothing the rider doesn&rsquo;t.</h2>
+    <p>RideLK has two jobs: put the useful things on your bike&rsquo;s meter, and keep your phone side simple.</p>
+  </div>
+  <h3 class="cat">On the bike&rsquo;s meter</h3>
+  <div class="grid"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 19-7-4-7 4z"/></svg></div><h3>Navigation on the meter</h3><p>Search a place in Sri Lanka, pick a route, and the next turn, distance and ETA show on the bike&rsquo;s display.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><h3>Calls on the meter</h3><p>See who is calling, by contact name or number. Answer or cut the call with the meter buttons. Double click to cut.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></div><h3>SMS and WhatsApp alerts</h3><p>Missed calls and new messages show the sender&rsquo;s name on the meter, so the phone stays in your pocket.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4"/></svg></div><h3>Phone battery and signal</h3><p>Your phone&rsquo;s real battery level and signal strength are shown on the meter while you ride.</p></article></div>
+  <h3 class="cat" style="margin-top:36px">On your phone</h3>
+  <div class="grid"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div><h3>A map built for riding</h3><p>Pick from several routes, with the one you choose in blue. A full list of directions, a compass, and a button to re-centre.</p></article><article class="card sos"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><h3>SOS, held for 5 seconds</h3><p>Send your location to your emergency contacts by SMS, or call 119, 1990 or 110 straight from the screen.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17V6h7a4 4 0 010 8H8"/></svg></div><h3>Save where you parked</h3><p>One tap saves your parking spot. Find it later on the map with the distance to walk.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div><h3>Bike care and service history</h3><p>Track what needs servicing, mark it done, and keep a dated history with odometer and cost.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Rides are recorded</h3><p>Distance, time and speed are saved automatically when you navigate, so you can look back at every ride.</p></article></div>
+</section>
+
+<section class="meter-sec">
+  <div>
+    <p class="eyebrow">On the meter</p>
+    <h2 style="margin-top:12px">Eyes on the road. The meter does the talking.</h2>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>The next turn, always.</b> An arrow and the distance to it, counting down as you approach.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Wrong turn? It reroutes.</b> RideLK finds a new road from where you are and says so.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span><b>Distance left and arrival time</b> for the whole ride, updated as you go.</span></li>
+    </ul>
+  </div>
+  <div>
+    <div class="tft" role="img" aria-label="Illustration of the meter display showing a left turn in 250 metres on Kandy Road">
+      <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="520" height="300" rx="14" fill="#050B16"/>
+        <g transform="translate(36,36)">
+          <path d="M150 190V90h-70" fill="none" stroke="#E8F51A" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M80 56L28 90l52 34z" fill="#E8F51A" transform="translate(-6,0)"/>
+        </g>
+        <text x="270" y="108" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="64" font-weight="700">250<tspan font-size="30" dx="6" fill="#93A6C0">m</tspan></text>
+        <text x="270" y="146" fill="#EAF0F8" font-family="Inter,sans-serif" font-size="22">Kandy Road</text>
+        <line x1="36" y1="238" x2="484" y2="238" stroke="#243B5C" stroke-width="2"/>
+        <text x="36" y="274" fill="#93A6C0" font-family="Inter,sans-serif" font-size="18">LEFT</text>
+        <text x="96" y="274" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="24" font-weight="700">14.0 km</text>
+        <text x="300" y="274" fill="#93A6C0" font-family="Inter,sans-serif" font-size="18">ETA</text>
+        <text x="346" y="274" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="24" font-weight="700">6:42 PM</text>
+      </svg>
+    </div>
+    <p class="cap">An illustration of the idea, not a photo of the real meter.</p>
+  </div>
+</section>
+
+<section>
+  <div class="head2"><p class="eyebrow">Get started</p><h2 style="margin-top:12px">Ready in three steps.</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Install the app</h3><p>Download RideLK, open it, and add your name, your bike model and your chassis number.</p></div>
+    <div class="step"><h3>Pair with the bike</h3><p>Turn the ignition on, keep the phone close, and tap Find my bike on the Connect tab.</p></div>
+    <div class="step"><h3>Ride</h3><p>Choose where you&rsquo;re going. Calls, alerts and directions now show on the meter.</p></div>
+  </div>
+</section>
+
+<section id="bikes">
+  <div class="head2">
+    <p class="eyebrow">Supported bikes</p>
+    <h2 style="margin-top:12px">Made for the Pulsar N160.</h2>
+    <p>Both versions work with the same meter link. Pick a colour to see them side by side.</p>
+    <div class="sw-row" id="sw2" role="group" aria-label="Bike colour">
+      <button class="swatch" style="--c:#E0262B" data-k="red" aria-pressed="true" aria-label="Red"></button>
+      <button class="swatch" style="--c:#16191F" data-k="black" aria-pressed="false" aria-label="Black"></button>
+      <button class="swatch" style="--c:#8E8B86" data-k="grey" aria-pressed="false" aria-label="Grey"></button>
+      <button class="swatch" style="--c:#5F8FB8" data-k="blue" aria-pressed="false" aria-label="Blue"></button>
+      <span class="sw-label" id="swName2">Red</span>
+    </div>
+  </div>
+  <div class="bikes">
+    <article class="bike"><div class="pic"><img class="bk" src="" alt="Pulsar N160" width="900" height="603" loading="lazy"></div><span class="tag">Supported</span><h3>Pulsar N160</h3><p>Full navigation, calls, alerts and phone status on the original meter.</p></article>
+    <article class="bike"><div class="pic"><img class="bk" src="" alt="Pulsar N160 Premium" width="900" height="603" loading="lazy"></div><span class="tag">Supported</span><h3>Pulsar N160 Premium</h3><p>The same features, with the model saved in your profile and garage.</p></article>
+  </div>
+</section>
+
+<section id="download">
+  <div class="two">
+    <div>
+      <p class="eyebrow">Install</p>
+      <h2 style="margin:12px 0 18px">Download and install</h2>
+      <ol class="inst">
+        <li><b>Download the file</b> with the button, in your phone&rsquo;s browser.</li>
+        <li><b>Open the downloaded file.</b> If Android asks, allow your browser to install apps.</li>
+        <li><b>Tap Install,</b> then open RideLK.</li>
+        <li><b>Allow the permissions</b> it asks for: Bluetooth, location, phone, contacts and notifications.</li>
+      </ol>
+    </div>
+    <div class="final" style="text-align:left;justify-items:start">
+      <h3 style="font-size:1.4rem">RideLK for Android</h3>
+      <p id="dlMsg">Free. Version 2.2. Direct download, no account needed.</p>
+      <a class="btn" id="apk" href="#download">Download APK</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="head2"><p class="eyebrow">Questions</p><h2 style="margin-top:12px">Before you install</h2></div>
+  <div style="max-width:760px">
+    <details><summary>Does it work with other bikes?</summary><p>RideLK is built for the Pulsar N160 meter. Other models are not supported.</p></details>
+    <details><summary>Why do you ask for so many permissions?</summary><p>Bluetooth links the phone to the meter. Location is for the map and navigation. Phone and contacts let the meter show who is calling. Notification access reads the sender of an SMS or WhatsApp message so it can appear on the meter. Nothing is sold or shared.</p></details>
+    <details><summary>Do I need internet while riding?</summary><p>Yes, for searching places, loading the map and finding routes. Calls and the Bluetooth link to the meter work without it.</p></details>
+    <details><summary>Why is the chassis number needed?</summary><p>It ties the app to one real bike. You will find it on the registration book and stamped on the frame.</p></details>
+    <details><summary>Is it from Bajaj?</summary><p>No. RideLK is an independent app and is not made or endorsed by Bajaj Auto. Pulsar is a trademark of Bajaj Auto Limited.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="final">
+    <h2>Put the road on your meter.</h2>
+    <p>Install RideLK and ride with directions, calls and alerts right where you look.</p>
+    <a class="btn dl" href="#download">Download for Android</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; RideLK. An independent app for Pulsar N160 riders.</p>
+  <p>Pulsar and Bajaj are trademarks of Bajaj Auto Limited. RideLK is not affiliated with or endorsed by Bajaj Auto.</p>
+</footer>
+</div>
+
+<script>
+// Put the address of your APK file here (for example a GitHub release link).
+var APK_URL = "https://github.com/kaushal04-PRO/ridelk/releases/download/v2.2/RideLK.apk";
+
+var BIKES = {
+  red:   {img:"images/bike-red.png",   name:"Red",   glow:"#FF5252"},
+  black: {img:"images/bike-black.png", name:"Black", glow:"#9DB2CC"},
+  grey:  {img:"images/bike-grey.png",  name:"Grey",  glow:"#C2B38A"},
+  blue:  {img:"images/bike-blue.png",  name:"Blue",  glow:"#4DA3FF"}
+};
+(function(){
+  var apk = document.getElementById('apk');
+  if (APK_URL) { apk.href = APK_URL; apk.setAttribute('download',''); }
+  var root = document.documentElement;
+  var hero = document.getElementById('heroBike');
+  var cards = document.querySelectorAll('.bk');
+  function pick(k){
+    var b = BIKES[k]; if (!b) return;
+    hero.src = b.img; hero.alt = 'Pulsar N160 in ' + b.name.toLowerCase();
+    cards.forEach(function(c){ c.src = b.img; });
+    root.style.setProperty('--glow', b.glow);
+    document.querySelectorAll('.swatch').forEach(function(s){ s.setAttribute('aria-pressed', s.getAttribute('data-k')===k ? 'true' : 'false'); });
+    document.getElementById('swName').textContent = b.name;
+    document.getElementById('swName2').textContent = b.name;
+  }
+  document.querySelectorAll('.swatch').forEach(function(s){
+    s.addEventListener('click', function(){ pick(s.getAttribute('data-k')); });
+  });
+  pick('red');
+})();
+</script>
